@@ -1,0 +1,7 @@
+# Security and privacy
+
+- **For one local operator, not untrusted code or multi-user hosting.** Keep the Compose loopback binding. A Git worktree and restricted model tools are not a sandbox for the build and test commands the controller runs.
+- **Local storage does not mean local inference.** Live runs send requirements, code, and other selected context to the configured provider. Provider usage limits and organization policies apply. Use the scripted demo if you don't want model requests.
+- **Keep credentials separate.** Use a repository-scoped GitHub token file outside the checkout. Do not mount host credential stores, the Docker socket, or provider profiles from other projects. The provider sign-ins, password, and project data in Docker volumes are sensitive. Do not share volume backups.
+- **Review before sharing.** Specifications and implementation notes can become PR content. Task text can appear in commit and PR titles; Git metadata can reveal the configured author name and email. If you run natively, use a publication-safe Git identity and check the commit before authorizing a push. Checkpoints, logs, diagnostics, screenshots, and traces may include code, paths, or identifiers even when recognized token formats are redacted. Report issues with synthetic reproductions; never attach raw run data or passwords.
+- **If a credential is exposed**, revoke or rotate it at the issuing service first. Removing a file or making a repository private again does not invalidate copies or credentials.

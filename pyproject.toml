@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=75"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "local-software-factory"
+version = "0.5.0"
+description = "A local development workflow with LangGraph, Pydantic AI, Git worktrees and human review."
+requires-python = ">=3.11"
+dependencies = [
+  "langgraph==1.2.18",
+  "langgraph-checkpoint-sqlite==3.1.2",
+  "github-copilot-sdk==1.0.28",
+  "pydantic-ai-slim==2.63.0",
+  "openai-codex==0.163.0",
+  "fastapi==0.162.0",
+  "uvicorn==0.54.0",
+]
+
+[project.scripts]
+factory = "local_factory.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+local_factory = ["prompts/*.txt", "static/*.html", "static/assets/*"]

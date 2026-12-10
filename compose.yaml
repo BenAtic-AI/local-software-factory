@@ -1,0 +1,20 @@
+services:
+  factory:
+    build: .
+    init: true
+    ports:
+      - "127.0.0.1:8080:8080"
+    environment:
+      # Empty means generate /data/ui-password once, with owner-only access.
+      FACTORY_PASSWORD: "${FACTORY_PASSWORD:-}"
+    volumes:
+      - factory-data:/data
+      - copilot-state:/home/factory/.copilot
+      - codex-state:/home/factory/.factory-codex
+    stop_grace_period: 30s
+    restart: unless-stopped
+
+volumes:
+  factory-data:
+  copilot-state:
+  codex-state:

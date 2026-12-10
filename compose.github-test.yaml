@@ -1,0 +1,29 @@
+# Optional, isolated live-test stack. Not an override for compose.yaml.
+# Always use: docker compose -p factory-github-test -f compose.github-test.yaml ...
+services:
+  factory:
+    build: .
+    image: local-software-factory-github-test:local
+    init: true
+    ports:
+      - "127.0.0.1:8090:8080"
+    environment:
+      FACTORY_PASSWORD: ""
+      FACTORY_GITHUB_TOKEN_FILE: /run/secrets/factory_github_token
+    secrets:
+      - factory_github_token
+    volumes:
+      - test-data:/data
+      - test-copilot-state:/home/factory/.copilot
+      - test-codex-state:/home/factory/.factory-codex
+    stop_grace_period: 30s
+    restart: "no"
+
+volumes:
+  test-data:
+  test-copilot-state:
+  test-codex-state:
+
+secrets:
+  factory_github_token:
+    file: ${FACTORY_GITHUB_TOKEN_SOURCE:?Set FACTORY_GITHUB_TOKEN_SOURCE to your external test token file}

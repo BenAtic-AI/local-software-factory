@@ -1,0 +1,23 @@
+# Only these inputs belong in the image build context. Local repositories,
+# virtual environments, run artifacts, and credentials stay outside it.
+**
+!Dockerfile
+!pyproject.toml
+!requirements.lock
+!frontend
+!frontend/package.json
+!frontend/package-lock.json
+!frontend/index.html
+!frontend/tsconfig*.json
+!frontend/vite.config.ts
+!frontend/src
+!frontend/src/**
+!src
+!src/**
+src/local_factory/static
+src/**/__pycache__
+src/**/*.py[cod]
+src/**/*.egg-info
+src/**/.env
+src/**/.env.*
+src/**/.copilot
