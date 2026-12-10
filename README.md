@@ -48,3 +48,7 @@ python -m unittest discover -s tests -v
 ```
 
 Browser tests are in `frontend/e2e`. From `frontend`, install Chromium with `npx playwright install chromium` and run `npm run test:e2e`. Set `FACTORY_E2E_PYTHON` to the virtual environment's Python executable if needed. Use disposable data; never point tests at a real factory instance.
+
+## License
+
+The project's original source and documentation are available under the [MIT License](LICENSE). Third-party dependencies and provider services retain their own licenses and terms.
